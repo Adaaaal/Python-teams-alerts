@@ -16,8 +16,8 @@ This project connects to SQL Server with `pyodbc`, checks one or more tables, an
            
          6. - Python
             - - SQL Server
-              - - pyodbc
-                - - requests
+              - - `pyodbc`
+                - - `requests`
                   - - Power Automate webhooks
                     - - Microsoft Teams Adaptive Cards
                      
@@ -25,38 +25,34 @@ This project connects to SQL Server with `pyodbc`, checks one or more tables, an
                      
                     - Install the dependencies:
                   - ```bash
-                  pip install pyodbc requests
+                  pip install -r requirements.txt
                   ```
 
-                  Then update the placeholders in `Teams alerts.py`:
+                  Set the environment variables listed in `.env.example`:
 
-                  - `webhook_url`: your Power Automate webhook URL
-                  - `server`: your SQL Server name
-                  - `database`: your database name
-                  - `username` and `password`: only if you are not using Windows authentication
-                  - `tables`: the tables you want to monitor
-                  - The SQL query inside `get_data_from_table`
-                  - The Adaptive Card text for your alert message
+                  - `POWER_AUTOMATE_WEBHOOK_URL`: your Power Automate webhook URL
+                  - `DB_SERVER`: your SQL Server name
+                  - `DB_NAME`: your database name
+                  - `DB_USERNAME` and `DB_PASSWORD`: optional SQL login credentials
+                  - `DB_DRIVER`: ODBC driver name, for example `SQL Server`
+
+                  If `DB_USERNAME` and `DB_PASSWORD` are empty, the script uses Windows authentication.
+
+                  Then update `TABLES` and the example query in `teams_alerts.py` with the table and condition you want to monitor.
 
                   ## Run
 
                   ```bash
-                  python "Teams alerts.py"
+                  python teams_alerts.py
                   ```
-
-                  If the query returns rows, an alert is sent to Teams. If no rows are returned, the script prints `Ok`.
 
                   ## Notes
 
-                  This is a sanitized example. Real server names, database names, credentials, webhook URLs, table names, and business rules were replaced with placeholders.
-
-                  Do not commit real credentials or webhook URLs to GitHub. For a production version, move secrets to environment variables or a local `.env` file that is ignored by Git.
+                  This repository contains a sanitized example. Real webhook URLs, server names, database names, credentials, and internal queries should stay out of GitHub.
 
                   ## Roadmap
 
-                  - Move configuration to environment variables
-                  - - Add a `requirements.txt` file
-                    - - Add logging instead of console prints
-                      - - Support multiple alert rules
-                        - - Schedule the script with Windows Task Scheduler or a background service
-                          - 
+                  - Add logging
+                  - - Support multiple alert rules
+                    - - Schedule checks with Windows Task Scheduler or a background service
+                      - 
